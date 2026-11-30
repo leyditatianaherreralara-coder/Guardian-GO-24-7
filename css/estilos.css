@@ -1,0 +1,758 @@
+/* ==========================================================
+   GUARDIAN GO 24/7 — HOJA DE ESTILOS GLOBAL Y RESPONSIVE
+   Sistema de diseño: verde bosque + dorado, tipografía
+   Fraunces (serif, títulos) + Plus Jakarta Sans (cuerpo)
+   ========================================================== */
+
+/* ----------------------------------------------------------
+   1. TOKENS DE DISEÑO (VARIABLES CSS)
+   Centralizan los colores y propiedades para facilitar cambios globales.
+   ---------------------------------------------------------- */
+:root {
+    /* Paleta de color institucional y de marca */
+    --verde-bosque: #0B4F3C;      /* Verde profundo: fondos oscuros, texto fuerte */
+    --verde-primario: #00A86B;    /* Verde de marca: acentos, iconos, enlaces activos */
+    --verde-suave: #E4F3EC;       /* Verde muy claro: fondos de tarjetas y secciones */
+    --dorado: #D9A441;            /* Dorado: botón principal, detalles cálidos */
+    --dorado-oscuro: #B8862E;     /* Dorado oscuro: hover del botón principal */
+    --crema: #FBF8F1;             /* Fondo base de toda la página */
+    --arena: #F1EAD9;             /* Fondo secundario, franjas alternas */
+    --tinta: #16241D;             /* Texto principal, casi negro con matiz verde */
+    --tinta-suave: #4B5B53;       /* Texto secundario / párrafos */
+    --blanco: #FFFFFF;
+
+    /* Configuración tipográfica del sistema */
+    --fuente-display: 'Fraunces', serif;          /* Títulos grandes, con carácter formal */
+    --fuente-cuerpo: 'Plus Jakarta Sans', sans-serif; /* Texto general, botones, menú */
+
+    /* Geometría reutilizable y efectos visuales */
+    --radio-xl: 32px;
+    --radio-pill: 999px;
+    --sombra-suave: 0 20px 45px -22px rgba(11, 79, 60, 0.35);
+    --sombra-tarjeta: 0 12px 30px -15px rgba(11, 79, 60, 0.25);
+    --transicion: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ----------------------------------------------------------
+   2. RESET Y CONFIGURACIÓN BASE GLOBAL
+   Normaliza los estilos base que proveen por defecto los navegadores.
+   ---------------------------------------------------------- */
+* {
+    margin: 0;                    /* Elimina los márgenes predeterminados de todos los elementos */
+    padding: 0;                   /* Elimina los rellenos predeterminados */
+    box-sizing: border-box;       /* Asegura que el padding y los bordes no aumenten el ancho total */
+}
+
+html {
+    scroll-behavior: smooth;      /* Habilita un desplazamiento suave al hacer clic en enlaces internos (#) */
+}
+
+body {
+    font-family: var(--fuente-cuerpo); /* Aplica la tipografía principal a todo el documento */
+    background: var(--crema);     /* Establece el color de fondo institucional base */
+    color: var(--tinta);          /* Define el color base general para el texto */
+    line-height: 1.6;             /* Espaciado vertical cómodo para la lectura de párrafos */
+    overflow-x: hidden;           /* Bloquea la aparición de barras de desplazamiento horizontal */
+}
+
+a {
+    text-decoration: none;        /* Remueve el subrayado predeterminado de los hipervínculos */
+    color: inherit;               /* Hereda el color del contenedor padre por defecto */
+}
+
+img {
+    max-width: 100%;              /* Evita que las imágenes rebasen el ancho de sus contenedores */
+    display: block;               /* Elimina espacios fantasma inferiores en elementos multimedia */
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--fuente-display); /* Asigna la tipografía elegante a todos los encabezados */
+    color: var(--verde-bosque);         /* Color corporativo principal para títulos */
+    line-height: 1.15;                  /* Interlineado ajustado y estético para títulos grandes */
+}
+
+/* Accesibilidad: desactiva animaciones si el sistema operativo del usuario lo requiere */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ----------------------------------------------------------
+   3. BARRA DE NAVEGACIÓN SUPERIOR (NAVBAR)
+   Controla la cabecera fija, el logotipo y los enlaces principales.
+   ---------------------------------------------------------- */
+.navbar {
+    position: fixed;              /* Mantiene la barra fija en la parte superior al hacer scroll */
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;                 /* Asegura que esté siempre por encima del contenido general */
+    display: flex;                /* Organiza logo, enlaces y acciones en una fila flexible */
+    align-items: center;          /* Centra verticalmente los elementos internos */
+    justify-content: space-between; /* Separa los extremos y equilibra el espacio central */
+    padding: 18px 48px;           /* Espaciado interno generoso para pantallas de escritorio */
+    background: rgba(251, 248, 241, 0.75); /* Fondo color crema con ligera transparencia */
+    backdrop-filter: blur(14px);  /* Genera un efecto moderno de vidrio esmerilado (glassmorphism) */
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(11, 79, 60, 0.08); /* Línea divisoria inferior sutil */
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;                    /* Separación horizontal entre la imagen y el texto del logo */
+}
+
+.logo-img {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;          /* Redondea las esquinas del logotipo corporativo */
+    object-fit: cover;
+}
+
+.logo-text {
+    font-family: var(--fuente-display);
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--verde-bosque);
+    letter-spacing: 0.3px;
+}
+
+.logo-text span {
+    color: var(--dorado);         /* Destaca el texto "24/7" con el color dorado institucional */
+}
+
+.nav-links {
+    display: flex;
+    gap: 36px;                    /* Espacio horizontal amplio entre los enlaces del menú */
+    list-style: none;             /* Elimina los puntos predeterminados de la lista */
+}
+
+.nav-links a {
+    position: relative;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--tinta-suave);
+    padding-bottom: 4px;
+    transition: color var(--transicion);
+}
+
+/* Animación del subrayado: crece desde el centro al pasar el cursor */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--verde-primario);
+    transform: scaleX(0);         /* Oculta la línea inicialmente reduciéndola a escala 0 */
+    transform-origin: center;
+    transition: transform var(--transicion);
+}
+
+.nav-links a:hover {
+    color: var(--verde-bosque);   /* Oscurece el color del texto al pasar el cursor */
+}
+
+.nav-links a:hover::after {
+    transform: scaleX(1);         /* Expande la línea por completo al hacer hover */
+}
+
+.acciones-nav {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* ----------------------------------------------------------
+   4. BOTONES Y COMPONENTES INTERACTIVOS
+   Estilos generales y específicos para llamadas a la acción.
+   ---------------------------------------------------------- */
+.btn-gold,
+.btn-outline,
+.btn-card {
+    display: inline-block;
+    font-family: var(--fuente-cuerpo);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 13px 28px;
+    border-radius: var(--radio-pill); /* Estilo de botón en forma de píldora redondeada */
+    transition: transform var(--transicion), box-shadow var(--transicion), background var(--transicion);
+    cursor: pointer;
+    border: none;
+}
+
+.btn-gold {
+    background: linear-gradient(135deg, var(--dorado), var(--dorado-oscuro)); /* Degradado elegante */
+    color: var(--blanco);
+    box-shadow: 0 10px 24px -10px rgba(184, 134, 46, 0.6);
+}
+
+.btn-gold:hover {
+    transform: translateY(-2px);  /* Eleva sutilmente el botón al pasar el mouse */
+    box-shadow: 0 14px 30px -10px rgba(184, 134, 46, 0.75);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--verde-bosque);
+    border: 1.5px solid var(--verde-bosque);
+}
+
+.btn-outline:hover {
+    background: var(--verde-bosque);
+    color: var(--blanco);
+}
+
+.btn-card {
+    background: var(--verde-primario);
+    color: var(--blanco);
+    width: 100%;
+    text-align: center;
+}
+
+.btn-card:hover {
+    background: var(--verde-bosque);
+}
+
+/* Botón interactivo especial: Animación de mascota ingresando por la puerta */
+.btn-puerta-pet {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--verde-bosque);
+    color: var(--blanco);
+    padding: 11px 22px;
+    border-radius: var(--radio-pill);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    overflow: hidden;             /* Oculta los elementos que sobresalgan de los bordes durante la animación */
+    transition: background 0.3s ease, transform var(--transicion), box-shadow var(--transicion);
+    min-width: 155px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px -8px rgba(11, 79, 60, 0.4);
+}
+
+.btn-puerta-pet:hover {
+    background-color: var(--verde-primario);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px -8px rgba(0, 168, 107, 0.5);
+}
+
+.animacion-container {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 8px;
+}
+
+.puerta-icon {
+    width: 20px;
+    height: 22px;
+    fill: var(--verde-suave);
+    transition: transform 0.3s ease;
+}
+
+.mascota-pet {
+    width: 18px;
+    height: 18px;
+    fill: var(--dorado);
+    transform: translateX(0);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+/* Al hacer hover, la mascota se desplaza a la derecha (entrando a la puerta) y se desvanece */
+.btn-puerta-pet:hover .mascota-pet {
+    transform: translateX(16px) scale(0.85);
+    opacity: 0;
+}
+
+/* ----------------------------------------------------------
+   5. SECCIÓN PRINCIPAL (HERO)
+   Diseño de dos columnas con tipografía destacada e ilustraciones orgánicas.
+   ---------------------------------------------------------- */
+.hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr; /* Distribución inicial de dos columnas proporcionales */
+    align-items: center;
+    gap: 40px;
+    min-height: 100vh;            /* Ocupa como mínimo la altura total de la pantalla visible */
+    padding: 140px 64px 80px;     /* Margen superior amplio para evitar que la navbar fija cubra el contenido */
+    overflow: hidden;
+}
+
+/* Sendero de huellas decorativo de fondo (SVG) */
+.sendero-huellas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    opacity: 0.35;
+    pointer-events: none;         /* Permite hacer clic a través del elemento decorativo de fondo */
+}
+
+.sendero-huellas path {
+    fill: none;
+    stroke: var(--verde-primario);
+    stroke-width: 2;
+    stroke-dasharray: 8 14;       /* Crea el efecto de línea punteada discontinua */
+    stroke-linecap: round;
+}
+
+.sendero-huellas .huella {
+    fill: var(--dorado);
+    opacity: 0;
+    animation: aparecer-huella 1.8s ease forwards;
+}
+
+@keyframes aparecer-huella {
+    to { opacity: 1; }
+}
+
+.hero-contenido {
+    position: relative;
+    z-index: 1;
+    animation: aparecer-desde-abajo 0.9s var(--transicion) both;
+}
+
+@keyframes aparecer-desde-abajo {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--verde-suave);
+    color: var(--verde-bosque);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 9px 18px;
+    border-radius: var(--radio-pill);
+    margin-bottom: 22px;
+}
+
+.hero-contenido h1 {
+    font-size: clamp(2.4rem, 4vw, 3.4rem); /* Escala tipográfica fluida según la resolución */
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero-contenido h1 em {
+    font-style: italic;
+    color: var(--verde-primario);
+}
+
+.hero-contenido p {
+    max-width: 480px;
+    color: var(--tinta-suave);
+    font-size: 1.05rem;
+    margin-bottom: 32px;
+}
+
+.hero-acciones {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.enlace-secundario {
+    font-weight: 700;
+    color: var(--verde-bosque);
+    border-bottom: 2px solid var(--dorado);
+    padding-bottom: 2px;
+    transition: opacity var(--transicion);
+}
+
+.enlace-secundario:hover {
+    opacity: 0.7;
+}
+
+/* Columna visual del hero: fotografía con máscara orgánica y efectos de flotación */
+.hero-visual {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.marco-organico {
+    position: relative;
+    width: min(420px, 90%);
+    aspect-ratio: 1 / 1;          /* Mantiene una proporción cuadrada perfecta */
+    clip-path: path('M 210 10 C 320 10 400 90 400 200 C 400 310 320 400 200 400 C 90 400 10 320 10 200 C 10 95 100 10 210 10 Z'); /* Forma orgánica personalizada */
+    box-shadow: var(--sombra-suave);
+    animation: flotar 6s ease-in-out infinite;
+}
+
+.marco-organico img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s ease, opacity 0.8s ease;
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-16px) rotate(1deg); }
+}
+
+.tarjeta-flotante {
+    position: absolute;
+    bottom: 18px;
+    left: -30px;
+    background: var(--blanco);
+    padding: 14px 20px;
+    border-radius: 18px;
+    box-shadow: var(--sombra-tarjeta);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--verde-bosque);
+    animation: flotar-independiente 5s ease-in-out infinite;
+    animation-delay: 0.4s;
+}
+
+@keyframes flotar-independiente {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+}
+
+/* ----------------------------------------------------------
+   6. CARRUSEL DE IMÁGENES
+   Maneja las transiciones visuales de las fotografías de fondo.
+   ---------------------------------------------------------- */
+.carousel-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.06);
+    transition: opacity 1.2s ease, transform 6s ease;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+    transform: scale(1);          /* Efecto de zoom sutil (Ken Burns) al mostrar la diapositiva activa */
+}
+
+/* ----------------------------------------------------------
+   7. SECCIONES GENERALES Y MÓDULO DE ADOPCIÓN
+   Estructura general de contenedores y tarjetas de mascotas.
+   ---------------------------------------------------------- */
+.seccion {
+    padding: 60px 64px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.titulo-seccion {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    text-align: center;
+    margin-bottom: 44px;
+}
+
+.grid-adopcion {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Adaptación automática de columnas */
+    gap: 28px;
+}
+
+.card-pet-adopcion {
+    background: var(--blanco);
+    border-radius: var(--radio-xl);
+    overflow: hidden;
+    box-shadow: var(--sombra-tarjeta);
+    transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+.card-pet-adopcion:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sombra-suave);
+}
+
+.card-pet-adopcion img {
+    height: 220px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.card-info {
+    padding: 20px;
+}
+
+.card-info h4 {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+
+.card-info p {
+    color: var(--tinta-suave);
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
+
+/* ----------------------------------------------------------
+   8. PIE DE PÁGINA (FOOTER)
+   Cierre visual institucional del sitio web.
+   ---------------------------------------------------------- */
+footer {
+    background: var(--verde-bosque);
+    color: rgba(255, 255, 255, 0.75);
+    text-align: center;
+    padding: 28px;
+    font-size: 0.85rem;
+}
+
+/* ----------------------------------------------------------
+   9. ESTILOS DE FORMULARIOS (Registro, Login, Solicitudes)
+   Estructuración de inputs, etiquetas y validaciones visuales.
+   (Nota: aquí se retiraron las reglas exclusivas del módulo de cámaras).
+   ---------------------------------------------------------- */
+.tarjeta-formulario {
+    max-width: 520px;
+    margin: 0 auto;
+    background: var(--blanco);
+    padding: 40px;
+    border-radius: var(--radio-xl);
+    box-shadow: var(--sombra-tarjeta);
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--verde-bosque);
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(11, 79, 60, 0.15);
+    background: var(--crema);
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.95rem;
+    color: var(--tinta);
+    transition: border-color var(--transicion), background var(--transicion);
+}
+
+/* Asegura ancho completo y espacio amplio para menús desplegables (select) */
+.form-group select {
+    width: 100%;
+    min-width: 100%;
+    padding: 13px 16px;
+    appearance: auto;
+    background-color: var(--crema);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--verde-primario); /* Destaca el borde en verde al enfocar el campo */
+    background: var(--blanco);
+}
+
+.btn-submit {
+    width: 100%;
+    text-align: center;
+    border: none;
+    font-size: 0.95rem;
+}
+
+.mensaje-error {
+    background: #FDEBEC;
+    color: #B3261E;
+    border: 1px solid #F4C7C7;
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* ----------------------------------------------------------
+   11. MÓDULO DE MENSAJERÍA Y CHAT
+   Diseño de burbujas de conversación y campo de entrada de texto.
+   ---------------------------------------------------------- */
+.panel-chat {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--blanco);
+    border-radius: var(--radio-xl);
+    box-shadow: var(--sombra-tarjeta);
+    padding: 28px;
+}
+
+.chat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 420px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.mensaje-item {
+    align-self: flex-start;
+    max-width: 75%;
+    background: var(--verde-suave);
+    color: var(--tinta);
+    padding: 12px 18px;
+    border-radius: 18px 18px 18px 4px; /* Estilo de burbuja recibida */
+    font-size: 0.92rem;
+}
+
+.mensaje-item.enviado {
+    align-self: flex-end;
+    background: var(--verde-primario);
+    color: var(--blanco);
+    border-radius: 18px 18px 4px 18px; /* Estilo de burbuja enviada */
+}
+
+.chat-input-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(11, 79, 60, 0.1);
+}
+
+.chat-input-row input {
+    flex: 1;
+    padding: 13px 18px;
+    border-radius: var(--radio-pill);
+    border: 1.5px solid rgba(11, 79, 60, 0.15);
+    background: var(--crema);
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.92rem;
+}
+
+.chat-input-row input:focus {
+    outline: none;
+    border-color: var(--verde-primario);
+    background: var(--blanco);
+}
+
+/* ==========================================================
+   12. BLOQUE DE ADAPTABILIDAD MÓVIL (RESPONSIVE WEB DESIGN)
+   Se activa automáticamente en pantallas menores o iguales a 768px 
+   (Optimizado para evitar desbordes en iPhone SE de 375px y similares)
+   ========================================================== */
+@media (max-width: 768px) {
+    
+    /* Reestructura la barra de navegación para que maneje elementos en bloque vertical */
+    .navbar {
+        padding: 12px 16px;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* Asegura que el contenedor del logotipo ocupe su propio espacio centrado */
+    .logo-container {
+        width: 100%;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .logo-img {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+    }
+
+    .logo-text {
+        font-size: 0.9rem;
+        white-space: nowrap;
+    }
+
+    /* Reduce el espacio entre enlaces del menú para evitar que se salgan por la derecha */
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 10px 14px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links a {
+        font-size: 0.82rem;
+    }
+
+    /* Alinea y compacta los botones de la barra superior */
+    .acciones-nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .acciones-nav .btn-outline,
+    .acciones-nav .btn-gold,
+    .acciones-nav .btn-puerta-pet {
+        padding: 8px 14px;
+        font-size: 0.78rem;
+        min-width: auto;
+    }
+
+    /* ===== CORRECCIÓN NUEVA =====
+       El <span> del saludo dentro de .acciones-nav (ej. "🐾 Hola, Carol Villa (Anfitrión)")
+       no tenía permiso para partirse en varias líneas ni para limitar su ancho, así que en
+       pantallas angostas empujaba al botón "Salir" fuera del borde derecho de la pantalla.
+       Estas 4 líneas resuelven exactamente ese desborde: */
+    .acciones-nav span {
+        white-space: normal;      /* Permite que el texto del saludo salte a una segunda línea si es largo */
+        word-break: break-word;   /* Corta palabras/nombres muy largos en vez de forzar el desborde horizontal */
+        text-align: center;       /* Centra el texto cuando ocupa más de una línea */
+        max-width: 100%;          /* Impide que el span sea más ancho que su contenedor .acciones-nav */
+    }
+
+    /* Adapta el espaciado superior general para evitar que el contenido quede bajo el navbar fijo */
+    .hero, 
+    main {
+        padding-top: 190px !important;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    /* Ajusta el ancho de las tarjetas de formularios para que no toquen los bordes extremos */
+    .tarjeta-formulario {
+        width: 94%;
+        margin: 0 auto;
+        padding: 24px 18px;
+        border-radius: 20px;
+    }
+
+    /* Reduce los títulos grandes para que quepan holgadamente en pantallas de 375px */
+    h1, .hero-contenido h1 {
+        font-size: 1.85rem !important;
+        word-break: break-word;
+    }
+}
